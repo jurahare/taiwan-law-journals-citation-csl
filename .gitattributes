@@ -1,0 +1,5 @@
+# 文字檔一律以 LF 存入與取出
+* text=auto eol=lf
+
+# 由 scripts/ 自動產生
+/dist/** linguist-generated=true

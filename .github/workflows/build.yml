@@ -1,0 +1,57 @@
+# 樣式檔變更後，自動產生「有句號」版（dist/）並提交至同一分支。
+#
+# 以 GITHUB_TOKEN 推送的提交不會再觸發 workflow，因此不會重複執行；也因此，測試須在
+# 提交前於此處執行。
+name: build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/**.csl"
+      - "scripts/build-with-period.mjs"
+      - ".github/workflows/build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# 依序執行，避免兩次執行同時推送
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # actions 一律以完整 commit 雜湊固定版本，與 test.yml 相同
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # 取分支的最新提交，而非觸發時的提交
+          ref: ${{ github.ref_name }}
+
+      # pnpm 版本取自 package.json 的 packageManager
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm test
+
+      - run: pnpm build
+
+      - name: 提交有句號版
+        run: |
+          git add dist
+          if git diff --cached --quiet; then
+            echo "有句號版沒有變更。"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(csl): 重新產生有句號版"
+          git push

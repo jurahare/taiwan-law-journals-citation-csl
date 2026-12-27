@@ -1,0 +1,17 @@
+{
+  "name": "taiwan-law-journals-citation-csl",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.26.0",
+  "scripts": {
+    "build": "node scripts/build-with-period.mjs",
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "devDependencies": {
+    "citeproc": "2.4.63",
+    "taiwan-law-journals-citation-data": "github:jurahare/taiwan-law-journals-citation-data#v1.1.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
