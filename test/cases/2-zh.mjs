@@ -1,7 +1,7 @@
 // 凡例 2 中文文獻。expect 取自凡例範例（taiwan-law-journals-citation-data）。
 import { d, lit, n } from "../lib/csl-json.mjs";
 
-const zh = { language: "zh-TW" };
+const zh = { language: "zh" };
 
 export default [
   {

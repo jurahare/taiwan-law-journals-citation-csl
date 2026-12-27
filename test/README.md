@@ -30,7 +30,7 @@ pnpm test                        # 執行全部測試
 {
   rule: "2.14",                       // 凡例條號
   name: "同一註腳有同一作者之多篇文獻",   // 選填；未填時以預期值開頭代替
-  items: [{ id: "a", type: "article-journal", language: "zh-TW", ... }],  // CSL-JSON
+  items: [{ id: "a", type: "article-journal", language: "zh", ... }],  // CSL-JSON
   cite: { locator: "41", label: "page" },  // 選填；單一註腳時的引用處
   notes: [                            // 選填；需要前註、Id. 時依序列出各註腳
     { noteIndex: 1, cites: [{ id: "a" }] },
