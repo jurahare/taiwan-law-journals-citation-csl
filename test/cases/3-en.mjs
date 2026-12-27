@@ -1,10 +1,16 @@
-// 凡例 3 英文文獻。expect 取自凡例範例；有 source 者凡例無範例："Bluebook" 的預期值依
-// 凡例 3.1.3 引用之 Bluebook 規則撰寫，"樣式註解" 的預期值依樣式檔註解撰寫。
+// 凡例 3 英文文獻。expect 取自凡例範例；有 source 者凡例無範例。
+//
+// source 為 bluebook 者，是凡例未規定而依 3.1.3 參照 Bluebook 的格式。其預期值與規則編號
+// 都是 Claude 憑記憶推測，尚未核對原書；核對後請改為註明版次、規則編號與頁碼。
+// source 為 "樣式註解" 者，預期值依樣式檔註解撰寫。
 //
 // 範例的格式標記與 format 欄位不一致時，以 format 為準（各案例註明）。
 import { d, filler, n, other } from "../lib/csl-json.mjs";
 
 const en = { language: "en" };
+
+// 有此註記的案例，不能作為樣式符合 Bluebook 的證據
+const bluebook = "Bluebook（Claude 憑記憶推測，尚未核對原書）";
 
 // 3.6 前註的案例：同一作者的書籍與期刊論文
 const bookOne = {
@@ -67,7 +73,7 @@ export default [
   },
   {
     rule: "3.2",
-    source: "Bluebook",
+    source: bluebook,
     name: "判決後註短式（Rule 10.9）",
     items: [
       {
@@ -91,7 +97,7 @@ export default [
   },
   {
     rule: "3.2",
-    source: "Bluebook",
+    source: bluebook,
     name: "未收入判決集，引案號與完整日期（Rule 10.8.1）",
     items: [
       {
@@ -108,7 +114,7 @@ export default [
   },
   {
     rule: "3.2",
-    source: "Bluebook",
+    source: bluebook,
     name: "slip opinion 引用頁；月份依 T12 縮寫（Rule 10.8.1）",
     items: [
       {
@@ -127,7 +133,7 @@ export default [
   },
   {
     rule: "3.2",
-    source: "Bluebook",
+    source: bluebook,
     name: "slip opinion 引段落",
     items: [
       {
@@ -145,7 +151,7 @@ export default [
   },
   {
     rule: "3.2",
-    source: "Bluebook",
+    source: bluebook,
     name: "無判決集亦無案號，案名後不加逗號",
     items: [
       {
@@ -315,7 +321,7 @@ export default [
   {
     rule: "3.6",
     name: "書籍前註作者姓為小型大寫",
-    source: "Bluebook",
+    source: bluebook,
     items: [
       {
         id: "a",
@@ -359,7 +365,7 @@ export default [
   {
     rule: "3.6",
     name: "同一註腳有同一作者之多篇文獻（論文篇名為斜體）",
-    source: "Bluebook Rule 4.2(b)",
+    source: `${bluebook} Rule 4.2(b)`,
     items: [bookOne, articleA],
     notes: [
       { noteIndex: 1, cites: [{ id: "bookOne" }, { id: "articleA" }] },
@@ -375,7 +381,7 @@ export default [
   {
     rule: "3.6",
     name: "同一註腳有同一作者之多篇文獻（書名為小型大寫）",
-    source: "Bluebook Rule 4.2(b)",
+    source: `${bluebook} Rule 4.2(b)`,
     items: [bookOne, articleA],
     notes: [
       { noteIndex: 1, cites: [{ id: "bookOne" }, { id: "articleA" }] },
@@ -388,7 +394,7 @@ export default [
   {
     rule: "3.6",
     name: "加註篇名時優先使用短標題",
-    source: "Bluebook Rule 4.2(b)",
+    source: `${bluebook} Rule 4.2(b)`,
     items: [bookOne, { ...articleA, "title-short": "Short A" }],
     notes: [
       { noteIndex: 1, cites: [{ id: "bookOne" }, { id: "articleA" }] },
@@ -431,7 +437,7 @@ export default [
   },
   {
     rule: "3.1.3",
-    source: "Bluebook",
+    source: bluebook,
     name: "Id.（Rule 4.1）",
     items: [
       {
@@ -451,7 +457,7 @@ export default [
   },
   {
     rule: "3.1.3",
-    source: "Bluebook",
+    source: bluebook,
     name: "Id. at（Rule 4.1）",
     items: [
       {
@@ -471,7 +477,7 @@ export default [
   },
   {
     rule: "3.1.3",
-    source: "Bluebook",
+    source: bluebook,
     name: "Id. §（Rule 4.1，非頁碼引用處）",
     items: [
       {
@@ -508,7 +514,7 @@ export default [
   },
   {
     rule: "3.7",
-    source: "Bluebook",
+    source: bluebook,
     name: "無版面亦無網址（Rule 16.6）",
     items: [
       {

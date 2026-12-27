@@ -40,7 +40,7 @@ pnpm test                        # 執行全部測試
   expect: "湯德宗，台灣違憲審查制度之改革，註1，頁41。",  // 比對最後一個註腳
   bibliography: "…",                  // 選填；改為比對參考文獻清單第一筆
   todo: "理由",                       // 選填；已知差異，失敗不影響結果
-  source: "Bluebook",                 // 選填；凡例無此範例，註明預期值的依據
+  source: "樣式註解",                 // 選填；凡例無此範例，註明預期值的依據
   adapted: {                          // 選填；預期值改寫自凡例範例
     from: "…",                        //   範例原文（可含標記）
     reason: "…",                      //   改寫的理由
@@ -50,7 +50,7 @@ pnpm test                        # 執行全部測試
 
 預期值取自 [taiwan-law-journals-citation-data](https://github.com/jurahare/taiwan-law-journals-citation-data)（下稱資料 repo）
 `data/citation-style.json` 的範例，可直接貼上其 `<span class="italic">`、`<span class="smallcaps">` 標記。
-凡例無範例者，以 `source` 註明依據；改寫自範例者，以 `adapted` 註明原文與理由。
+凡例無範例者，以 `source` 註明依據，其中依 Bluebook 者是 Claude 憑記憶推測，尚未核對原書；改寫自範例者，以 `adapted` 註明原文與理由。
 未收錄的範例及理由，列於各案例檔結尾的 `uncovered`。
 
 比對規則（`test/lib/normalize.mjs`）：
