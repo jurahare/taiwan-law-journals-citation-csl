@@ -8,7 +8,7 @@
 | `schema/csl.rng`                                      | https://github.com/citation-style-language/schema 的 `schemas/styles/csl.rnc` | commit `e3ce254a72c4470a5ed3b9d23b428017d25674e9`（CSL 1.0.2） | MIT（見 `schema/LICENSE.txt`）    |
 
 `csl.rng` 由 `csl.rnc` 以 [rnc2rng](https://pypi.org/project/rnc2rng/) 2.9.0 轉換，所引用的子檔已併入單一檔案。
-轉換只為讓 libxml2（xmllint-wasm）可讀取；內容與原 schema 相同。
+轉換只為讓 libxml2（xmllint）可讀取；內容與原 schema 相同。
 
 更新方式：
 

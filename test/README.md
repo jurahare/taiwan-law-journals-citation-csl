@@ -79,6 +79,14 @@ pnpm add -D "github:jurahare/taiwan-law-journals-citation-data#v1.1.1"
 pnpm test
 ```
 
+### schema 驗證
+
+`test/schema.test.mjs` 以 `test/vendor/schema/csl.rng` 驗證樣式檔與有句號版是否符合 CSL 1.0.2。樣式使用 CSL-M 的多重
+layout，schema 只允許一個，因此測試每次只保留一種語言的 layout，逐一驗證；此外也檢查 `citation` 與 `bibliography`
+的語言是否相同。
+
+驗證使用 [xmllint](https://gitlab.gnome.org/GNOME/libxml2/-/wikis/home)。本機未安裝時會略過，由 GitHub Actions 執行。
+
 ### 有句號版
 
 `test/with-period.test.mjs` 檢查 `scripts/build-with-period.mjs` 產生的「有句號」版。它直接測試腳本的輸出，不讀取
