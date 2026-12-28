@@ -87,6 +87,11 @@ layout，schema 只允許一個，因此測試每次只保留一種語言的 lay
 
 驗證使用 [xmllint](https://gitlab.gnome.org/GNOME/libxml2/-/wikis/home)。本機未安裝時會略過，由 GitHub Actions 執行。
 
+### 語言 × 文獻類型
+
+《凡例》範例沒有的類型，註腳比對不會測到。`test/coverage.test.mjs` 以每種語言、每種 Zotero 類型各輸出一次，檢查已填的篇名、
+刊名（或書名、網站名稱）與網址都有輸出；它不檢查格式。刻意不輸出或尚未支援的組合列於該檔的 `OMITTED`，並註明理由。
+
 ### `<info>` 欄位
 
 `test/info.test.mjs` 檢查 `<id>` 與 `rel="self"` 完全相同，且 `<title>` 等欄位前後沒有空白。Zotero 讀取 `<id>` 時不去除空白，
