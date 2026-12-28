@@ -1,6 +1,6 @@
 // 把 citeproc-js 的 HTML 輸出與凡例範例的標記，轉成同一種可比對的形式。
 //
-// 凡例範例（taiwan-law-journals-citation-reader 的 citation-style.json）以
+// 凡例範例（taiwan-law-journals-citation-data 的 citation-style.json）以
 // <span class="italic">、<span class="smallcaps"> 標示格式，且常在撇號處切開；
 // citeproc-js 則輸出 <i> 與 <span style="font-variant:small-caps;">。
 // 兩者都先拆成「文字＋格式」片段，合併相鄰同格式片段後，再序列化為
