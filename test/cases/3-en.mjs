@@ -496,6 +496,36 @@ export default [
     expect: "<i>Id.</i> § 4",
   },
   {
+    rule: "3.3.1",
+    source: "樣式註解",
+    name: "首次引註的非頁碼引用處，與 Id. 一致",
+    items: [bookOne],
+    cite: { locator: "4", label: "section" },
+    expect:
+      '<span class="smallcaps">Woo Wong</span>, <span class="smallcaps">Book One</span> § 4 (2001)',
+  },
+  {
+    rule: "3.5",
+    source: "樣式註解",
+    name: "期刊論文的非頁碼引用處",
+    items: [articleC],
+    cite: { locator: "24", label: "paragraph" },
+    expect:
+      'San Wong, <i>Article C</i>, 2 <span class="smallcaps">Yale L.J.</span> 20, ¶ 24 (2005)',
+  },
+  {
+    rule: "3.6",
+    source: bluebook,
+    name: "supra 的非頁碼引用處（不加 at）",
+    items: [bookOne],
+    notes: [
+      { cites: [{ id: "bookOne" }] },
+      other(),
+      { cites: [{ id: "bookOne", locator: "4", label: "section" }] },
+    ],
+    expect: '<span class="smallcaps">Wong</span>, <i>supra</i> note 1, § 4',
+  },
+  {
     rule: "3.7",
     items: [
       {

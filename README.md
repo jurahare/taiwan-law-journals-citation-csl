@@ -102,7 +102,8 @@ Extra 欄（每行一個 `變數: 值`）。
 
 | 情形                                  | 輸入方式                                                                                                                                                    |
 | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 頁碼                                  | 若並非純數字，應把 `頁` 字填入，例如 `頁16（邱聯恭發言）`                                                                                                   |
+| 引用頁                                | 純數字會自動加上「頁」；若並非純數字，應把 `頁` 字填入，例如 `頁16（邱聯恭發言）`                                                                           |
+| 引用段落                              | 引用頁標籤選 paragraph（Paragraph）並填數字，輸出「第24段」（《凡例》未規定）。其他標籤（如章、節）不會自動加上單位，須填完整文字，如 `第3章`               |
 | 法院裁判、判例、決議（2.3、2.5、2.6） | 類型 `legal_case`（Case）：`authority`（Court）填法院，`number`（Docket Number）填字號，Extra 填 `genre: 民事判決` 等；憲法法庭判決與司法院解釋不填 `genre` |
 | 行政函釋、不受理決議（2.3、2.4）      | 類型 `legislation`（Statute）：`title`（Name of Act）照錄完整發文字號，如「財政部98/12/11台財稅字第09800554670號令」                                        |
 | 專書論文（2.7.2）                     | 類型 `chapter`（Book Section）；編者與作者相同時，`editor` 留空                                                                                             |
@@ -124,6 +125,7 @@ Extra 欄（每行一個 `變數: 值`）。
 | 判決（3.2）               | 類型 `legal_case`（Case）：案名填 `title`（Case Name），卷填 `volume`（Reporter Volume），判決集填 `container-title`（Reporter），起始頁填 `page`（First Page）；`authority`（Court）於判決集已可辨識法院時留空。後註短案名填 `title-short`（Short Title） |
 | 未收入判決集之判決（3.2） | 類型 `legal_case`（Case）：不填 `container-title`；`number`（Docket Number）只填案號（如 `1:20-cv-10000`，不含「No.」），`authority`（Court）填法院，日期填到日。引用頁輸出為「slip op. at 5」                                                             |
 | 期刊論文（3.5）           | 期刊縮寫填 `journalAbbreviation`（Journal Abbr）                                                                                                                                                                                                           |
+| 非頁碼的引用處            | 選擇對應的引用頁標籤並只填數字，輸出「§ 4」「¶ 24」；其他標籤依 CSL 內建的英文縮寫輸出（如 chapter 為「c.」）                                                                                                                                              |
 | 前註加註篇名（3.6）       | 有短標題時使用 `title-short`（Short Title），否則使用完整標題                                                                                                                                                                                              |
 | 報紙（3.7）               | 版面填 `page`（Pages）；無版面而有 `URL` 者依網路文獻格式（3.10），兩者皆無時省略版面                                                                                                                                                                      |
 | 英文翻譯書（3.8）         | `translator`（Translator）；原著年填 `original-date`（Original Date；無此欄位時填 Extra `original-date: 1975`）                                                                                                                                            |

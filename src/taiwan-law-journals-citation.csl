@@ -71,7 +71,7 @@
     <summary>
       這是「TSSCI 一級期刊統一格式：法學期刊引註格式凡例」（2026 年 5 月 18 日修訂版本）的非官方 CSL 檔。這份 CSL 不是任何一本期刊的官方正式版。此外，本檔案有個先天限制：德文規則 4.9 有關轉引之表示，無法單純以一則文獻透過 CSL 達成。
     </summary>
-    <updated>2026-12-27T22:51:00+08:00</updated>
+    <updated>2026-12-28T14:00:00+08:00</updated>
     <rights license="https://creativecommons.org/licenses/by-sa/3.0/" />
   </info>
   <!-- ═══ 語言別 locale 覆寫（依凡例章次排列）═══ -->
@@ -251,7 +251,14 @@
       <text variable="authority" />
       <text variable="number" />
       <text variable="genre" />
-      <text variable="locator" prefix="，" />
+      <choose>
+        <if locator="paragraph">
+          <text macro="locator-zh" prefix="，" />
+        </if>
+        <else>
+          <text variable="locator" prefix="，" />
+        </else>
+      </choose>
     </group>
   </macro>
   <!-- 凡例 2.7.1 收錄於期刊之論文
@@ -433,20 +440,7 @@
         <text value="註" />
         <text variable="first-reference-note-number" />
       </group>
-      <group>
-        <choose>
-          <if is-numeric="locator">
-            <group>
-              <text value="頁" />
-              <text variable="locator" />
-            </group>
-          </if>
-          <else-if variable="locator" match="none" />
-          <else>
-            <text variable="locator" />
-          </else>
-        </choose>
-      </group>
+      <text macro="locator-zh" />
     </group>
   </macro>
   <!-- 凡例 2.15.1 無提供Archive URL者；2.15.2 有提供Archive URL者
@@ -505,26 +499,43 @@
   </macro>
   <!-- 凡例 2.1.5 說明通則（頁碼）
        註腳有 locator 時輸出 locator，否則輸出文獻起迄頁（page）。
-       locator 為純數字（含範圍）時冠「頁」；非數字者（如「第24段」）
-       視為已自帶單位，僅輸出其內容，不分別加「頁」。
+       locator 的輸出方式見 locator-zh。
        【「36註191」待確認，目前測試，填這樣透過 Typst flamegold + cirtus 可正確輸出「頁36註191」】
        group 內只有「頁」這個字面值時不會輸出，因此無頁碼時整段消失 -->
   <macro name="cited-pages-zh">
     <choose>
-      <if variable="locator" is-numeric="locator">
-        <group>
-          <text value="頁" />
-          <text variable="locator" />
-        </group>
+      <if variable="locator">
+        <text macro="locator-zh" />
       </if>
-      <else-if variable="locator">
-        <text variable="locator" />
-      </else-if>
       <else-if variable="page">
         <group>
           <text value="頁" />
           <text variable="page" />
         </group>
+      </else-if>
+    </choose>
+  </macro>
+  <!-- 凡例 2.1.5 說明通則（引用處）
+       純數字（含範圍）時，標籤為段落（paragraph）者輸出「第N段」，其餘冠「頁」；
+       非數字者（如「頁16（邱聯恭發言）」）視為已自帶單位，照錄。
+       「第N段」為凡例所未規定 -->
+  <macro name="locator-zh">
+    <choose>
+      <if locator="paragraph" is-numeric="locator" match="all">
+        <group>
+          <text value="第" />
+          <text variable="locator" />
+          <text value="段" />
+        </group>
+      </if>
+      <else-if is-numeric="locator">
+        <group>
+          <text value="頁" />
+          <text variable="locator" />
+        </group>
+      </else-if>
+      <else-if variable="locator">
+        <text variable="locator" />
       </else-if>
     </choose>
   </macro>
@@ -682,7 +693,7 @@
             <text variable="container-title" />
             <group delimiter=", ">
               <text variable="page" />
-              <text variable="locator" />
+              <text macro="locator-en" />
             </group>
             <group delimiter=" " prefix="(" suffix=")">
               <text variable="authority" />
@@ -706,7 +717,7 @@
         <text variable="number" prefix="No. " />
         <choose>
           <if variable="number" match="none">
-            <text variable="locator" />
+            <text macro="locator-en" />
           </if>
           <else-if locator="page">
             <text variable="locator" prefix="slip op. at " />
@@ -746,7 +757,7 @@
       <group delimiter=" ">
         <text variable="volume" />
         <text variable="container-title" />
-        <text variable="locator" prefix="at " />
+        <text macro="locator-en" prefix="at " />
       </group>
     </group>
   </macro>
@@ -757,7 +768,7 @@
       <text macro="author-en" font-variant="small-caps" />
       <group delimiter=" ">
         <text variable="title" font-variant="small-caps" />
-        <text variable="locator" />
+        <text macro="locator-en" />
         <group delimiter=", " prefix="(" suffix=")">
           <names variable="editor">
             <name and="symbol" delimiter=", " delimiter-precedes-last="never" />
@@ -862,10 +873,14 @@
         <text value="note" />
         <text variable="first-reference-note-number" />
       </group>
-      <group delimiter=" ">
-        <text value="at" />
-        <text variable="locator" />
-      </group>
+      <choose>
+        <if locator="page">
+          <text variable="locator" prefix="at " />
+        </if>
+        <else>
+          <text macro="locator-en" />
+        </else>
+      </choose>
     </group>
   </macro>
   <!-- 凡例 3.7 報紙
@@ -920,7 +935,7 @@
           <text macro="author-en" />
           <group delimiter=" ">
             <text variable="title" font-style="italic" />
-            <text variable="locator" />
+            <text macro="locator-en" />
           </group>
           <group delimiter=" ">
             <text variable="publisher" />
@@ -967,8 +982,23 @@
   <macro name="pin-en">
     <group delimiter=", ">
       <text variable="page-first" />
-      <text variable="locator" />
+      <text macro="locator-en" />
     </group>
+  </macro>
+  <!-- 引用處：頁碼照錄；章節、段落等其他標籤加上符號或縮寫，如「§ 4」「¶ 24」，
+       與 3_1_3_ibid-en 一致 -->
+  <macro name="locator-en">
+    <choose>
+      <if locator="page">
+        <text variable="locator" />
+      </if>
+      <else-if variable="locator">
+        <group delimiter=" ">
+          <label variable="locator" form="symbol" />
+          <text variable="locator" />
+        </group>
+      </else-if>
+    </choose>
   </macro>
   <!-- 凡例 3.6 前註
        僅列作者姓 -->

@@ -153,6 +153,22 @@ export default [
     expect: "最高法院91年度第14次民事庭會議。",
   },
   {
+    rule: "2.5",
+    source: "凡例未規定；引用處標籤為段落",
+    name: "裁判之段落",
+    items: [
+      {
+        id: "a",
+        type: "legal_case",
+        ...zh,
+        authority: "憲法法庭",
+        number: "113年憲判字第10號",
+      },
+    ],
+    cite: { locator: "24-26", label: "paragraph" },
+    expect: "憲法法庭113年憲判字第10號，第24-26段",
+  },
+  {
     rule: "2.7.1",
     items: [
       {
@@ -423,6 +439,23 @@ export default [
     expect: "總統府公報，7065號，頁28，2012年。",
   },
   {
+    rule: "2.8.1",
+    source: "凡例未規定；引用處標籤為段落",
+    name: "書籍之段落",
+    items: [
+      {
+        id: "a",
+        type: "book",
+        ...zh,
+        author: [n("張", "三")],
+        title: "甲書",
+        issued: d(2020),
+      },
+    ],
+    cite: { locator: "24", label: "paragraph" },
+    expect: "張三，甲書，第24段，2020年",
+  },
+  {
     rule: "2.14",
     items: [
       {
@@ -541,6 +574,26 @@ export default [
       { noteIndex: 4, cites: [{ id: "a", locator: "76", label: "page" }] },
     ],
     expect: "翁岳生，行政訴訟法逐條釋義，註1，頁76。",
+  },
+  {
+    rule: "2.14",
+    source: "凡例未規定；引用處標籤為段落",
+    name: "段落",
+    items: [
+      {
+        id: "a",
+        type: "book",
+        ...zh,
+        author: [n("張", "三")],
+        title: "甲書",
+        issued: d(2020),
+      },
+    ],
+    notes: [
+      { cites: [{ id: "a" }] },
+      { cites: [{ id: "a", locator: "24", label: "paragraph" }] },
+    ],
+    expect: "張三，註1，第24段",
   },
   {
     rule: "2.15.1",
