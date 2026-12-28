@@ -3,6 +3,9 @@ import { d, lit, n } from "../lib/csl-json.mjs";
 
 const zh = { language: "zh" };
 
+// 投稿 zotero-chinese 時，部分範例的篇名較敏感，改以其他文獻示範
+const substitute = "代替本條範例，供 zotero-chinese 的預覽使用；格式同本條範例";
+
 // 2.8 前言的線上研究報告
 const report = {
   id: "a",
@@ -19,6 +22,7 @@ const report = {
 export default [
   {
     rule: "2.2",
+    sample: true,
     items: [
       { id: "a", type: "legislation", ...zh, title: "民法第184條第1項前段" },
     ],
@@ -139,6 +143,23 @@ export default [
       "最高法院104年度台上字第1700號民事判決、106年度台上字第2428號民事判決、110年度台上字第3166號民事判決。",
   },
   {
+    rule: "2.5",
+    sample: true,
+    source: "虛構案號，供 zotero-chinese 的預覽使用；格式同本條範例",
+    name: "地方法院裁判",
+    items: [
+      {
+        id: "a",
+        type: "legal_case",
+        ...zh,
+        authority: "臺灣臺北地方法院",
+        number: "113年度訴字第99999號",
+        genre: "民事判決",
+      },
+    ],
+    expect: "臺灣臺北地方法院113年度訴字第99999號民事判決。",
+  },
+  {
     rule: "2.6",
     items: [
       {
@@ -183,6 +204,7 @@ export default [
   },
   {
     rule: "2.7.1",
+    sample: true,
     items: [
       {
         id: "a",
@@ -221,6 +243,7 @@ export default [
   },
   {
     rule: "2.7.2.1",
+    sample: true,
     name: "編者同作者（不填編者）",
     items: [
       {
@@ -256,7 +279,28 @@ export default [
       "林子儀，言論自由的限制與雙軌理論，收於：李鴻禧教授六秩華誕祝賀論文集編輯委員會編，現代國家與憲法—李鴻禧教授六秩華誕祝賀論文集，頁700，1997年。",
   },
   {
+    rule: "2.7.2.2",
+    sample: true,
+    source: substitute,
+    items: [
+      {
+        id: "a",
+        type: "chapter",
+        ...zh,
+        author: [n("游", "進發")],
+        title: "慰撫金計算標準",
+        editor: [lit("臺北大學法律學院民事法研究中心")],
+        "container-title": "民法債編精選判決評釋",
+        page: "73-82",
+        issued: d(2021, 8),
+      },
+    ],
+    expect:
+      "游進發，慰撫金計算標準，收於：臺北大學法律學院民事法研究中心編，民法債編精選判決評釋，頁73-82，2021年。",
+  },
+  {
     rule: "2.8.1",
+    sample: true,
     items: [
       {
         id: "a",
@@ -289,6 +333,7 @@ export default [
   },
   {
     rule: "2.8.2.2",
+    sample: true,
     items: [
       {
         id: "a",
@@ -305,6 +350,7 @@ export default [
   },
   {
     rule: "2.8.2.3",
+    sample: true,
     items: [
       {
         id: "a",
@@ -353,6 +399,27 @@ export default [
       "廖福特，姓氏作為人格權—國際標準與國內實踐，第八屆「憲法解釋之理論與實務」學術研討會，中央研究院法律學研究所主辦，頁10，2011年12月9日。",
   },
   {
+    rule: "2.9",
+    sample: true,
+    source: substitute,
+    items: [
+      {
+        id: "a",
+        type: "paper-conference",
+        ...zh,
+        author: [n("游", "進發")],
+        title: "不動產交易與引進強制公證",
+        "event-title": "第18届海峡两岸暨香港、澳门民法典论坛",
+        publisher:
+          "中国法学会民法学研究会、中国人民大学民商事法律科学研究中心、東吳大學",
+        issued: d(2023, 11, 11),
+      },
+    ],
+    cite: { locator: "1", label: "page" },
+    expect:
+      "游進發，不動產交易與引進強制公證，第18届海峡两岸暨香港、澳门民法典论坛，中国法学会民法学研究会、中国人民大学民商事法律科学研究中心、東吳大學主辦，頁1，2023年11月11日。",
+  },
+  {
     rule: "2.10",
     items: [
       {
@@ -371,7 +438,28 @@ export default [
       "林子儀，國家從事公營事業之憲法基礎及界限，國立臺灣大學法律學研究所碩士論文，頁30，1983年。",
   },
   {
+    rule: "2.10",
+    sample: true,
+    source: substitute,
+    items: [
+      {
+        id: "a",
+        type: "thesis",
+        ...zh,
+        author: [n("廖", "元豪")],
+        title: "競選經費管制策略之研究：自願公費選舉制度之提出",
+        publisher: "東吳大學法律學研究所",
+        genre: "碩士論文",
+        issued: d(1995),
+      },
+    ],
+    cite: { locator: "30", label: "page" },
+    expect:
+      "廖元豪，競選經費管制策略之研究：自願公費選舉制度之提出，東吳大學法律學研究所碩士論文，頁30，1995年。",
+  },
+  {
     rule: "2.11",
+    sample: true,
     items: [
       {
         id: "a",
@@ -403,6 +491,24 @@ export default [
     expect: "王奕琪，勞動節醫學生上街反過勞，大學報，A1版，2012年5月4日。",
   },
   {
+    rule: "2.12.1",
+    sample: true,
+    source: substitute,
+    items: [
+      {
+        id: "a",
+        type: "article-newspaper",
+        ...zh,
+        author: [n("楊", "淨淳")],
+        title: "台股封關周 決戰4萬點",
+        "container-title": "工商時報",
+        page: "A1",
+        issued: d(2026, 12, 28),
+      },
+    ],
+    expect: "楊淨淳，台股封關周 決戰4萬點，工商時報，A1版，2026年12月28日。",
+  },
+  {
     rule: "2.12.2",
     items: [
       {
@@ -419,6 +525,26 @@ export default [
     ],
     expect:
       "高宛瑜，「油價漲也好」民眾：凍漲政府會內傷，聯合報，2012年4月1日，http://udn.com/NEWS/BREAKINGNEWS/BREAKINGNEWS3/7000607.shtml#ixzz1qnGvJ1u1（最後瀏覽日：2012/05/03）。",
+  },
+  {
+    rule: "2.12.2",
+    sample: true,
+    source: substitute,
+    items: [
+      {
+        id: "a",
+        type: "article-newspaper",
+        ...zh,
+        author: [n("蔡", "維斌")],
+        title: "媽祖賜名全台首家「媽祖婆咖啡館」北港水道頭園區開館",
+        "container-title": "聯合新聞網",
+        issued: d(2026, 12, 28),
+        accessed: d(2026, 12, 28),
+        URL: "https://udn.com/news/story/7326/9966679",
+      },
+    ],
+    expect:
+      "蔡維斌，媽祖賜名全台首家「媽祖婆咖啡館」北港水道頭園區開館，聯合新聞網，2026年12月28日，https://udn.com/news/story/7326/9966679（最後瀏覽日：2026/12/28）。",
   },
   {
     rule: "2.13",
@@ -610,6 +736,7 @@ export default [
   },
   {
     rule: "2.15.1",
+    sample: true,
     items: [
       {
         id: "a",
@@ -666,6 +793,27 @@ export default [
     ],
     expect:
       "邱文聰，〈澄社評論〉旺中仙貝，自由廣場，2012年2月3日，http://www.libertytimes.com.tw/2012/new/feb/3/today-o8.htm [https://web.archive.org/web/20120408141622/http://www.libertytimes.com.tw/2012/new/feb/3/today-o8.htm]。",
+  },
+  {
+    rule: "2.15.2",
+    sample: true,
+    source: substitute,
+    items: [
+      {
+        id: "a",
+        type: "webpage",
+        ...zh,
+        author: [n("廖", "元豪")],
+        title: "梁傑財案凸顯的亞裔困境",
+        "container-title": "聯合報名人堂",
+        issued: d(2026, 12, 11),
+        URL: "https://udn.com/news/story/7340/9933178",
+        archive_location:
+          "https://web.archive.org/web/20261211193052/https://udn.com/news/story/7340/9933178",
+      },
+    ],
+    expect:
+      "廖元豪，梁傑財案凸顯的亞裔困境，聯合報名人堂，2026年12月11日，https://udn.com/news/story/7340/9933178 [https://web.archive.org/web/20261211193052/https://udn.com/news/story/7340/9933178]。",
   },
   {
     rule: "2.15.3",

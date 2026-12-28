@@ -48,6 +48,7 @@ const articleA = {
 export default [
   {
     rule: "3.2",
+    sample: true,
     name: "法條",
     items: [
       { id: "a", type: "legislation", ...en, title: "28 U.S.C. § 1291 (2012)" },
@@ -182,6 +183,7 @@ export default [
   },
   {
     rule: "3.3.1",
+    sample: true,
     items: [
       {
         id: "a",
@@ -198,6 +200,7 @@ export default [
   },
   {
     rule: "3.3.3",
+    sample: true,
     items: [
       {
         id: "a",
@@ -220,6 +223,7 @@ export default [
   },
   {
     rule: "3.4",
+    sample: true,
     items: [
       {
         id: "a",
@@ -245,6 +249,7 @@ export default [
   },
   {
     rule: "3.4",
+    sample: true,
     adapted: {
       from: 'Robin L. West, <span class="italic">Law</span><span class="italic">’s Sentiments</span><span class="italic">, in</span> <span class="smallcaps">Research Handbook on Law and Emotion</span> 44, 57 (Susan A. Bandes, Jody Lyneé Madeira, Kathryn D. Temple &amp; Emily Kidd White eds., 2021).',
       reason: "範例四位編者全部列出；樣式依 3.3.3 擇一採 et al.",
@@ -274,6 +279,7 @@ export default [
   },
   {
     rule: "3.5",
+    sample: true,
     items: [
       {
         id: "a",
@@ -581,6 +587,7 @@ export default [
   },
   {
     rule: "3.8",
+    sample: true,
     name: "翻譯書",
     items: [
       {
@@ -624,6 +631,7 @@ export default [
   },
   {
     rule: "3.9",
+    sample: true,
     adapted: {
       from: 'Thomas W. Merrill &amp; Henry E. Smith, <span class="italic">Making</span> <span class="italic">Coasean</span> <span class="italic">Property More</span> <span class="italic">Coasean</span>, <span class="smallcaps">J.L. &amp; Econ</span>. (forthcoming).',
       reason: "範例的縮寫點在小型大寫標記之外；樣式將刊名縮寫整體標為小型大寫",
@@ -751,6 +759,7 @@ export default [
   },
   {
     rule: "3.10",
+    sample: true,
     adapted: {
       from: 'Jens Frankenreiter, Talia B. Gillis &amp; Eric L. Talley, <span class="italic">Sex &amp; Startups</span> 25–29, <span class="smallcaps">SSRN</span> (2025/06/18), https://ssrn.com/abstract=4730878.',
       reason:

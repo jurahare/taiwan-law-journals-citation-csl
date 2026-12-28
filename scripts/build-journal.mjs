@@ -1,14 +1,18 @@
-// 由有句號版產生投稿 zotero-chinese/styles 用的期刊版，目前只有《臺北大學法學論叢》。
+// 產生投稿 zotero-chinese/styles 用的期刊版，目前只有《臺北大學法學論叢》。dist/zotero-chinese/
+// 之下的目錄與該 repo 的 src/ 相同，可直接複製：
+//
+//   - 刊名.csl：由有句號版產生
+//   - items.json、cites.json：網站預覽用的文獻與引註，取自 test/cases/ 註明 sample 的案例
 //
 //   pnpm build      # 寫入 dist/
 //
 // 平時不需自行執行：.github/workflows/build.yml 會自動產生並提交。
 //
-// 引註格式與有句號版完全相同，只改檔頭註解與 <info>。刊名、ISSN 與網址取自資料專案的
-// data/journals.json。<info> 的寫法依 zotero-chinese/styles 的 CONTRIBUTING.md。
+// 引註格式與有句號版完全相同，只改檔頭說明與 <info>，並移除註解中含敏感用語（SENSITIVE）的
+// 各行；其餘註解都保留。刊名、ISSN 與網址取自資料專案的 data/journals.json。<info> 的寫法
+// 依 zotero-chinese/styles 的 CONTRIBUTING.md。
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { pathToFileURL } from "node:url";
 import guide from "taiwan-law-journals-citation-data/citation-style.json" with { type: "json" };
 import journals from "taiwan-law-journals-citation-data/journals.json" with { type: "json" };
 import {
@@ -25,10 +29,7 @@ const JOURNAL_ID = "TULR";
 export const journal = journals.find(({ id }) => id === JOURNAL_ID);
 if (!journal) throw new Error(`journals.json 沒有 ${JOURNAL_ID}。`);
 
-const JOURNAL_OUTPUT = `dist/${journal.name}.csl`;
-export const JOURNAL_OUTPUT_PATH = fileURLToPath(
-  new URL(`../${JOURNAL_OUTPUT}`, import.meta.url),
-);
+const OUTPUT_DIR = `dist/zotero-chinese/${journal.name}`;
 
 const REPO = "https://github.com/jurahare/taiwan-law-journals-citation-csl";
 const WITH_PERIOD_URL = `https://raw.githubusercontent.com/jurahare/taiwan-law-journals-citation-csl/refs/heads/main/${OUTPUT}`;
@@ -118,14 +119,77 @@ export function buildJournal(source) {
     1,
     "<summary>",
   );
-  return csl;
+  return removeSensitiveComments(csl);
+}
+
+/**
+ * 在 zotero-chinese 可能屬於敏感內容的用語。該 repo 曾將「中央研究院」「國立」改寫，因此不使用
+ * 機關全銜，也不提及中央機關與民國紀年；裁判以地方法院為例。
+ */
+export const SENSITIVE =
+  /民國|國立|中央|國科會|總統|立法院|行政院|司法院|憲法法庭|憲判字|大法官|釋憲|釋字|最高法院|最高行政法院|大理院|[內財]政部/;
+
+/** 移除註解中含敏感用語的各行，保留同一註解的其他行；沒有剩餘內容時，移除整個註解 */
+export const removeSensitiveComments = (xml) =>
+  xml.replace(
+    /([ \t]*)<!--([\s\S]*?)-->([ \t]*\n)?/g,
+    (comment, indent, body, end = "") => {
+      if (!SENSITIVE.test(body)) return comment;
+      const kept = body
+        .split("\n")
+        .filter((line) => !SENSITIVE.test(line))
+        .join("\n")
+        .trim();
+      return kept ? `${indent}<!-- ${kept} -->${end}` : "";
+    },
+  );
+
+const CASE_FILES = ["2-zh", "3-en", "4-de", "5-ja", "6-fr"];
+
+/** 後續引註（前註、Id.）的示範；id 的格式見 buildSamples() */
+const FOLLOW_UPS = [
+  [{ id: "tulr.2.8.1:1", locator: "115", label: "page" }],
+  [{ id: "tulr.3.5:1", locator: "740", label: "page" }],
+  [{ id: "tulr.3.5:1", locator: "742", label: "page" }],
+  [{ id: "tulr.4.4:1", locator: "12", label: "page" }],
+  [
+    { id: "tulr.2.7.1:1", locator: "45", label: "page" },
+    { id: "tulr.2.8.2.3:1", locator: "75", label: "page" },
+  ],
+];
+
+/** 由註明 sample 的案例產生 items.json 與 cites.json 的內容 */
+export async function buildSamples() {
+  const items = [];
+  const cites = [];
+  const count = {};
+  for (const file of CASE_FILES) {
+    const { default: cases } = await import(`../test/cases/${file}.mjs`);
+    for (const c of cases.filter(({ sample }) => sample)) {
+      if (c.items.length !== 1 || c.notes) {
+        throw new Error(`${c.rule}：sample 只能用於單筆文獻的首次引註。`);
+      }
+      count[c.rule] = (count[c.rule] ?? 0) + 1;
+      const id = `tulr.${c.rule}:${count[c.rule]}`;
+      items.push({ ...c.items[0], id });
+      cites.push([{ id, ...c.cite }]);
+    }
+  }
+  return { items, cites: [...cites, ...FOLLOW_UPS] };
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
-  mkdirSync(dirname(JOURNAL_OUTPUT_PATH), { recursive: true });
-  writeFileSync(
-    JOURNAL_OUTPUT_PATH,
-    buildJournal(readFileSync(SOURCE_PATH, "utf8")),
-  );
-  console.log(`已產生 ${JOURNAL_OUTPUT}`);
+  const { items, cites } = await buildSamples();
+  const json = (value) => `${JSON.stringify(value, null, "\t")}\n`;
+  const files = {
+    [`${journal.name}.csl`]: buildJournal(readFileSync(SOURCE_PATH, "utf8")),
+    "items.json": json(items),
+    "cites.json": json(cites),
+  };
+  const dir = new URL(`../${OUTPUT_DIR}/`, import.meta.url);
+  mkdirSync(dir, { recursive: true });
+  for (const [name, content] of Object.entries(files)) {
+    writeFileSync(new URL(encodeURIComponent(name), dir), content);
+  }
+  console.log(`已產生 ${OUTPUT_DIR}/`);
 }

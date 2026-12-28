@@ -9,11 +9,13 @@ const ja = { language: "ja" };
 export default [
   {
     rule: "5.2",
+    sample: true,
     items: [{ id: "a", type: "legislation", ...ja, title: "著作43条2号" }],
     expect: "著作43条2号。",
   },
   {
     rule: "5.3",
+    sample: true,
     items: [
       {
         id: "a",
@@ -26,6 +28,7 @@ export default [
   },
   {
     rule: "5.4",
+    sample: true,
     items: [
       {
         id: "a",
@@ -76,6 +79,7 @@ export default [
   },
   {
     rule: "5.4",
+    sample: true,
     items: [
       {
         id: "a",
@@ -91,6 +95,7 @@ export default [
   },
   {
     rule: "5.5",
+    sample: true,
     items: [
       {
         id: "a",
@@ -108,6 +113,7 @@ export default [
   },
   {
     rule: "5.6",
+    sample: true,
     adapted: {
       from: "山口厚｢刑法典—過去・現在とその課題｣ジュリスト1348号2-7頁(2008)。",
       reason: "範例的篇名括號為半形｢｣；樣式一律用全形「」",
@@ -175,6 +181,7 @@ export default [
   },
   {
     rule: "5.7",
+    sample: true,
     items: [
       {
         id: "a",

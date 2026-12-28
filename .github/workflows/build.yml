@@ -10,6 +10,7 @@ on:
     paths:
       - "src/**.csl"
       - "scripts/**.mjs"
+      - "test/cases/**.mjs" # 示例文獻取自測試案例
       - "pnpm-lock.yaml" # 期刊資料來自依賴
       - ".github/workflows/build.yml"
   workflow_dispatch:

@@ -33,6 +33,7 @@ export default [
   },
   {
     rule: "6.5",
+    sample: true,
     items: [
       {
         id: "a",
@@ -113,6 +114,7 @@ export default [
   },
   {
     rule: "6.7",
+    sample: true,
     items: [
       {
         id: "a",
@@ -150,6 +152,7 @@ export default [
   },
   {
     rule: "6.7",
+    sample: true,
     items: [
       {
         id: "a",
@@ -168,6 +171,7 @@ export default [
   },
   {
     rule: "6.8",
+    sample: true,
     items: [
       {
         id: "a",
@@ -187,6 +191,7 @@ export default [
   },
   {
     rule: "6.9",
+    sample: true,
     items: [
       {
         id: "a",
@@ -221,6 +226,7 @@ export default [
   },
   {
     rule: "6.9",
+    sample: true,
     items: [
       {
         id: "a",
@@ -241,6 +247,7 @@ export default [
   },
   {
     rule: "6.10",
+    sample: true,
     items: [
       {
         id: "a",

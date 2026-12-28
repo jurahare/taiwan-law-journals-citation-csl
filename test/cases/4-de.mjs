@@ -179,6 +179,7 @@ export default [
   },
   {
     rule: "4.4",
+    sample: true,
     items: [
       {
         id: "a",
@@ -195,6 +196,7 @@ export default [
   },
   {
     rule: "4.4",
+    sample: true,
     name: "段碼",
     items: [
       {
@@ -212,6 +214,7 @@ export default [
   },
   {
     rule: "4.5",
+    sample: true,
     items: [
       {
         id: "a",
@@ -231,6 +234,7 @@ export default [
   },
   {
     rule: "4.6",
+    sample: true,
     items: [
       {
         id: "a",
@@ -287,6 +291,7 @@ export default [
   },
   {
     rule: "4.7",
+    sample: true,
     items: [
       {
         id: "a",
@@ -431,6 +436,7 @@ export default [
   },
   {
     rule: "4.11.1",
+    sample: true,
     items: [
       {
         id: "a",
