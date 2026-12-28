@@ -1,0 +1,4 @@
+# 自動產生或第三方檔案
+dist/
+pnpm-lock.yaml
+test/vendor/

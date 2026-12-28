@@ -47,7 +47,10 @@
   <info>
     <title>法學期刊引註格式凡例</title>
     <title-short>法學期刊引註</title-short>
+    <!-- 樣式 id 必須寫成一行：Zotero 不會去除其中的換行與空白 -->
+    <!-- prettier-ignore-start -->
     <id>https://raw.githubusercontent.com/jurahare/taiwan-law-journals-citation-csl/refs/heads/main/src/taiwan-law-journals-citation.csl</id>
+    <!-- prettier-ignore-end -->
     <link
       rel="self"
       href="https://raw.githubusercontent.com/jurahare/taiwan-law-journals-citation-csl/refs/heads/main/src/taiwan-law-journals-citation.csl"

@@ -223,41 +223,77 @@ snapshots:
       "@pnpm/exe.win32-x64": 12.26.0
 
 ---
-lockfileVersion: "9.0"
+lockfileVersion: '9.0'
 
 settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
 importers:
+
   .:
     devDependencies:
+      '@prettier/plugin-xml':
+        specifier: ^3.4.2
+        version: 3.4.2(prettier@3.10.2)
       citeproc:
         specifier: 2.4.63
         version: 2.4.63
+      prettier:
+        specifier: ^3.10.2
+        version: 3.10.2
       taiwan-law-journals-citation-data:
         specifier: github:jurahare/taiwan-law-journals-citation-data#v1.1.1
         version: https://codeload.github.com/jurahare/taiwan-law-journals-citation-data/tar.gz/f694b1b02bf1b866d361f457496d1ee12b257d3b
 
 packages:
+
+  '@prettier/plugin-xml@3.4.2':
+    resolution: {integrity: sha512-/UyNlHfkuLXG6Ed85KB0WBF283xn2yavR+UtRibBRUcvEJId2DSLdGXwJ/cDa1X++SWDPzq3+GSFniHjkNy7yg==}
+    peerDependencies:
+      prettier: ^3.0.0
+
+  '@xml-tools/parser@1.0.11':
+    resolution: {integrity: sha512-aKqQ077XnR+oQtHJlrAflaZaL7qZsulWc/i/ZEooar5JiWj1eLt0+Wg28cpa+XLney107wXqneC+oG1IZvxkTA==}
+
+  chevrotain@7.1.1:
+    resolution: {integrity: sha512-wy3mC1x4ye+O+QkEinVJkPf5u2vsrDIYW9G7ZuwFl6v/Yu0LwUuT2POsb+NUWApebyxfkQq6+yDfRExbnI5rcw==}
+
   citeproc@2.4.63:
-    resolution:
-      {
-        integrity: sha512-68F95Bp4UbgZU/DBUGQn0qV3HDZLCdI9+Bb2ByrTaNJDL5VEm9LqaiNaxljsvoaExSLEXe1/r6n2Z06SCzW3/Q==,
-      }
+    resolution: {integrity: sha512-68F95Bp4UbgZU/DBUGQn0qV3HDZLCdI9+Bb2ByrTaNJDL5VEm9LqaiNaxljsvoaExSLEXe1/r6n2Z06SCzW3/Q==}
+
+  prettier@3.10.2:
+    resolution: {integrity: sha512-VQGIFOC0JNYLvfT57+Tre9wvgpc1Njx0JcnTDwRD6IFQGPTfPMghvi2A7gSwa/I0emKTK4KpBIN4mWYHyCDNDQ==}
+    engines: {node: '>=14'}
+    hasBin: true
+
+  regexp-to-ast@0.5.0:
+    resolution: {integrity: sha512-tlbJqcMHnPKI9zSrystikWKwHkBqu2a/Sgw01h3zFjvYrMxEDYHzzoMZnUrbIfpTFEsoRnnviOXNCzFiSc54Qw==}
 
   taiwan-law-journals-citation-data@https://codeload.github.com/jurahare/taiwan-law-journals-citation-data/tar.gz/f694b1b02bf1b866d361f457496d1ee12b257d3b:
-    resolution:
-      {
-        gitHosted: true,
-        integrity: sha512-4gQC/v3p8lKnkMXzgPt96uRDQAuM7O6Awb2vY6dp1ld0SxiblLdpRyXRcriNLAjOAkkzTQDJDD/qPmwKHOMkJw==,
-        tarball: https://codeload.github.com/jurahare/taiwan-law-journals-citation-data/tar.gz/f694b1b02bf1b866d361f457496d1ee12b257d3b,
-      }
+    resolution: {gitHosted: true, integrity: sha512-4gQC/v3p8lKnkMXzgPt96uRDQAuM7O6Awb2vY6dp1ld0SxiblLdpRyXRcriNLAjOAkkzTQDJDD/qPmwKHOMkJw==, tarball: https://codeload.github.com/jurahare/taiwan-law-journals-citation-data/tar.gz/f694b1b02bf1b866d361f457496d1ee12b257d3b}
     version: 1.1.1
-    engines: { node: ">=22" }
+    engines: {node: '>=22'}
 
 snapshots:
+
+  '@prettier/plugin-xml@3.4.2(prettier@3.10.2)':
+    dependencies:
+      '@xml-tools/parser': 1.0.11
+      prettier: 3.10.2
+
+  '@xml-tools/parser@1.0.11':
+    dependencies:
+      chevrotain: 7.1.1
+
+  chevrotain@7.1.1:
+    dependencies:
+      regexp-to-ast: 0.5.0
+
   citeproc@2.4.63: {}
 
-  taiwan-law-journals-citation-data@https://codeload.github.com/jurahare/taiwan-law-journals-citation-data/tar.gz/f694b1b02bf1b866d361f457496d1ee12b257d3b:
-    {}
+  prettier@3.10.2: {}
+
+  regexp-to-ast@0.5.0: {}
+
+  taiwan-law-journals-citation-data@https://codeload.github.com/jurahare/taiwan-law-journals-citation-data/tar.gz/f694b1b02bf1b866d361f457496d1ee12b257d3b: {}

@@ -1,0 +1,15 @@
+{
+  "file_types": {
+    "XML": ["csl"]
+  },
+  "languages": {
+    "XML": {
+      "formatter": "prettier",
+      "format_on_save": "on",
+      "prettier": {
+        "allowed": true,
+        "plugins": ["@prettier/plugin-xml"]
+      }
+    }
+  }
+}

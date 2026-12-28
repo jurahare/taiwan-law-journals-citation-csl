@@ -5,10 +5,14 @@
   "packageManager": "pnpm@12.26.0",
   "scripts": {
     "build": "node scripts/build-with-period.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "test": "node --test \"test/*.test.mjs\""
   },
   "devDependencies": {
+    "@prettier/plugin-xml": "^3.4.2",
     "citeproc": "2.4.63",
+    "prettier": "^3.10.2",
     "taiwan-law-journals-citation-data": "github:jurahare/taiwan-law-journals-citation-data#v1.1.1"
   },
   "engines": {

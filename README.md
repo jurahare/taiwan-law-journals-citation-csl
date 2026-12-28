@@ -168,6 +168,8 @@ Extra 欄（每行一個 `變數: 值`）。
 
 請只修改 `src/` 的樣式檔。`dist/` 的有句號版由 GitHub Actions 在樣式檔推送至 `main` 後自動產生並提交，因此推送後請先 `git pull` 再繼續修改。
 
+提交前請執行 `pnpm format` 統一格式。樣式檔以 [@prettier/plugin-xml](https://github.com/prettier/plugin-xml) 格式化，設定見 `.prettierrc.json`；請勿將 `xmlWhitespaceSensitivity` 改為 `ignore`，否則 `<title>` 等欄位可能被拆成多行，混入空白。
+
 測試以《凡例》的範例比對註腳輸出，執行方式見 [test/README.md](test/README.md)。《凡例》未規定的英文引註依 _The Bluebook_ 撰寫，但尚未核對原書（參見「已知限制」段落）。
 
 ## 授權

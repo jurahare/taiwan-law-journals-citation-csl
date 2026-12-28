@@ -1,0 +1,12 @@
+{
+  "plugins": ["@prettier/plugin-xml"],
+  "xmlWhitespaceSensitivity": "strict",
+  "overrides": [
+    {
+      "files": "*.csl",
+      "options": {
+        "parser": "xml"
+      }
+    }
+  ]
+}

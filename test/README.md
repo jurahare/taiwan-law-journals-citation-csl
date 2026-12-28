@@ -87,6 +87,11 @@ layout，schema 只允許一個，因此測試每次只保留一種語言的 lay
 
 驗證使用 [xmllint](https://gitlab.gnome.org/GNOME/libxml2/-/wikis/home)。本機未安裝時會略過，由 GitHub Actions 執行。
 
+### `<info>` 欄位
+
+`test/info.test.mjs` 檢查 `<id>` 與 `rel="self"` 完全相同，且 `<title>` 等欄位前後沒有空白。Zotero 讀取 `<id>` 時不去除空白，
+若 `<id>` 內含換行，Word 文件可能找不到已安裝的樣式。
+
 ### 有句號版
 
 `test/with-period.test.mjs` 檢查 `scripts/build-with-period.mjs` 產生的「有句號」版。它直接測試腳本的輸出，不讀取
