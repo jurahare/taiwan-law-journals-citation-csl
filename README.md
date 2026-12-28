@@ -199,7 +199,7 @@ Extra 欄（每行一個 `變數: 值`）。
 
 1. 將 `CHANGELOG.md` 的 `Unreleased` 改為新版本與日期，並更新 `package.json` 的 `version`。
 2. 推送後等 GitHub Actions 完成，執行 `git pull`，確認 `dist/` 已是最新。
-3. 打上 `vX.Y.Z` 的 tag 並推送，再建立 GitHub Release，附上 `src/` 的無句號版與 `dist/` 的有句號版。README 的下載連結依這兩個檔名，請勿改名。
+3. 打上 `vX.Y.Z` 的 tag 並推送。GitHub Actions 會以 `CHANGELOG.md` 該版本的內容建立 GitHub Release，並附上無句號版與有句號版。上方的下載連結依這兩個檔名，請勿改名。
 
 ## 授權
 

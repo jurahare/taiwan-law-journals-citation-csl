@@ -1,0 +1,86 @@
+# 推送 vX.Y.Z 的 tag 後，自動建立 GitHub Release，並附上兩個樣式檔。
+#
+# Release 說明取自 CHANGELOG.md 該版本的段落。tag 與 package.json 的版本不符、CHANGELOG 沒有
+# 該版本、測試未通過，或 dist/ 不是最新時，都不會建立。
+#
+# 也可在 Actions 頁面手動執行，為既有的 tag 建立 Release。
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 既有的 tag，例如 v1.0.0
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ inputs.tag || github.ref_name }}
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+    steps:
+      # actions 一律以完整 commit 雜湊固定版本，與 test.yml 相同
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ inputs.tag || github.ref_name }}
+          persist-credentials: false
+
+      # pnpm 版本取自 package.json 的 packageManager
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: 檢查版本並擷取更新紀錄
+        run: |
+          version=$(jq -r .version package.json)
+          if [ "$TAG" != "v$version" ]; then
+            echo "::error::tag 為 $TAG，但 package.json 的版本為 $version。"
+            exit 1
+          fi
+          awk -v heading="## [$version]" '
+            index($0, heading) == 1 { found = 1; next }
+            found && (/^## / || /^\[[^]]+\]: /) { exit }
+            found
+          ' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          if ! grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md"; then
+            echo "::error::CHANGELOG.md 沒有 $version 的內容。"
+            exit 1
+          fi
+
+      - run: pnpm install --frozen-lockfile
+
+      # schema 驗證使用 xmllint
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libxml2-utils
+
+      - run: pnpm test
+
+      - name: 確認 dist/ 是最新
+        run: |
+          pnpm build
+          if [ -n "$(git status --porcelain -- dist)" ]; then
+            echo "::error::$TAG 的 dist/ 不是最新。請等 build 工作流完成後，再於最新的提交打 tag。"
+            exit 1
+          fi
+
+      - name: 建立 Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$TAG" \
+            src/taiwan-law-journals-citation.csl \
+            dist/taiwan-law-journals-citation-with-period.csl \
+            --verify-tag --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md"
