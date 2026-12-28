@@ -172,6 +172,25 @@ export default [
       "王皇玉，論施用毒品行為之犯罪化，臺大法學論叢，33卷6期，頁39-56，2004年。",
   },
   {
+    rule: "2.7.1",
+    source: "雜誌類型與期刊同一格式",
+    name: "雜誌文章（article-magazine）",
+    items: [
+      {
+        id: "a",
+        type: "article-magazine",
+        ...zh,
+        author: [n("張", "三")],
+        title: "甲文章",
+        "container-title": "乙雜誌",
+        issue: "300",
+        page: "1-20",
+        issued: d(2020),
+      },
+    ],
+    expect: "張三，甲文章，乙雜誌，300期，頁1-20，2020年",
+  },
+  {
     rule: "2.7.2.1",
     name: "編者同作者（不填編者）",
     items: [

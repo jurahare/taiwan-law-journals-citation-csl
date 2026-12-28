@@ -268,6 +268,24 @@ export default [
       "Ruland, Das Grundgesetz und die Entwicklung des Rentenversicherungsrechts, NZS 2010, S. 122 f., Fn. 10.",
   },
   {
+    rule: "4.6",
+    source: "雜誌類型與期刊同一格式",
+    name: "雜誌文章（article-magazine）",
+    items: [
+      {
+        id: "a",
+        type: "article-magazine",
+        ...de,
+        author: [n("Chang", "San")],
+        title: "Aufsatz A",
+        "container-title": "Zeitschrift B",
+        page: "3-24",
+        issued: d(2005),
+      },
+    ],
+    expect: "Chang, Aufsatz A, Zeitschrift B 2005, S. 3-24",
+  },
+  {
     rule: "4.7",
     items: [
       {

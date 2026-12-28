@@ -187,7 +187,7 @@
       <else-if type="book" position="subsequent" variable="editor" match="all">
         <text macro="2_14_subsequent-zh" />
       </else-if>
-      <else-if type="article-journal">
+      <else-if type="article-journal article-magazine" match="any">
         <text macro="2_7_1_journal-zh" />
       </else-if>
       <else-if type="chapter">
@@ -1010,7 +1010,7 @@
       <else-if type="chapter">
         <text macro="4_5_chapter-de" />
       </else-if>
-      <else-if type="article-journal">
+      <else-if type="article-journal article-magazine" match="any">
         <text macro="4_6_journal-de" />
       </else-if>
       <else-if type="article-newspaper">
