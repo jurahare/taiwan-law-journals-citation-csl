@@ -71,7 +71,7 @@
     <summary>
       這是「TSSCI 一級期刊統一格式：法學期刊引註格式凡例」（2026 年 5 月 18 日修訂版本）的非官方 CSL 檔。這份 CSL 不是任何一本期刊的官方正式版。此外，本檔案有個先天限制：德文規則 4.9 有關轉引之表示，無法單純以一則文獻透過 CSL 達成。
     </summary>
-    <updated>2026-12-28T14:00:00+08:00</updated>
+    <updated>2026-12-28T15:30:00+08:00</updated>
     <rights license="https://creativecommons.org/licenses/by-sa/3.0/" />
   </info>
   <!-- ═══ 語言別 locale 覆寫（依凡例章次排列）═══ -->
@@ -211,19 +211,17 @@
       <else-if type="post post-weblog webpage" match="any">
         <text macro="2_15_web-zh" />
       </else-if>
-      <!-- 2.8 前言：線上發布的研究報告，無出版頁者依 2.15 網路文獻 -->
+      <!-- 2.8 前言：線上發布的研究報告，有出版頁者依 2.8，無出版頁者依 2.15 網路文獻。
+           有無出版頁無法由書目欄位得知，故有網址者預設依 2.15；填有 medium（如 print）者依 2.8。
+           CSL 只能判斷 medium 有無填寫，不能判斷其內容 -->
       <else-if type="report">
         <choose>
-          <if variable="URL" match="any">
-            <choose>
-              <if variable="page number-of-pages" match="none">
-                <text macro="2_15_web-zh" />
-              </if>
-              <else>
-                <text macro="2_8_book-zh" />
-              </else>
-            </choose>
+          <if variable="medium">
+            <text macro="2_8_book-zh" />
           </if>
+          <else-if variable="URL">
+            <text macro="2_15_web-zh" />
+          </else-if>
           <else>
             <text macro="2_8_book-zh" />
           </else>

@@ -3,6 +3,19 @@ import { d, lit, n } from "../lib/csl-json.mjs";
 
 const zh = { language: "zh" };
 
+// 2.8 前言的線上研究報告
+const report = {
+  id: "a",
+  type: "report",
+  ...zh,
+  author: [n("張", "三")],
+  title: "甲報告",
+  issued: d(2020),
+  accessed: d(2026, 1, 2),
+  "number-of-pages": "11",
+  URL: "https://example.org",
+};
+
 export default [
   {
     rule: "2.2",
@@ -612,6 +625,28 @@ export default [
     ],
     expect:
       "李建良，AI規範的歷史鏡象，臺灣人工智慧行動網，2020年2月19日，https://ai.iias.sinica.edu.tw/ai-regulation-history-reflection/（最後瀏覽日：2025/06/08）。",
+  },
+  {
+    rule: "2.15.1",
+    source: "依 2.8 前言；以 medium 區分為本樣式的做法",
+    name: "線上研究報告：預設依網路文獻，不受姓氏筆畫（number-of-pages）影響",
+    items: [{ ...report }],
+    expect:
+      "張三，甲報告，2020年，https://example.org（最後瀏覽日：2026/01/02）",
+  },
+  {
+    rule: "2.8.1",
+    source: "依 2.8 前言；以 medium 區分為本樣式的做法",
+    name: "線上研究報告：填有 medium 者依書籍",
+    items: [{ ...report, medium: "print" }],
+    expect: "張三，甲報告，2020年",
+  },
+  {
+    rule: "2.8.1",
+    source: "依 2.8 前言；以 medium 區分為本樣式的做法",
+    name: "研究報告：沒有網址者依書籍",
+    items: [{ ...report, URL: undefined }],
+    expect: "張三，甲報告，2020年",
   },
   {
     rule: "2.15.2",

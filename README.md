@@ -100,23 +100,24 @@ Extra 欄（每行一個 `變數: 值`）。
 
 #### 中文文獻
 
-| 情形                                  | 輸入方式                                                                                                                                                    |
-| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 引用頁                                | 純數字會自動加上「頁」；若並非純數字，應把 `頁` 字填入，例如 `頁16（邱聯恭發言）`                                                                           |
-| 引用段落                              | 引用頁標籤選 paragraph（Paragraph）並填數字，輸出「第24段」（《凡例》未規定）。其他標籤（如章、節）不會自動加上單位，須填完整文字，如 `第3章`               |
-| 法院裁判、判例、決議（2.3、2.5、2.6） | 類型 `legal_case`（Case）：`authority`（Court）填法院，`number`（Docket Number）填字號，Extra 填 `genre: 民事判決` 等；憲法法庭判決與司法院解釋不填 `genre` |
-| 行政函釋、不受理決議（2.3、2.4）      | 類型 `legislation`（Statute）：`title`（Name of Act）照錄完整發文字號，如「財政部98/12/11台財稅字第09800554670號令」                                        |
-| 專書論文（2.7.2）                     | 類型 `chapter`（Book Section）；編者與作者相同時，`editor` 留空                                                                                             |
-| 有編者而無篇名之書（2.8.2.1）         | 類型 `book`（Book）：編者填 `editor`，所引部分的執筆者填 `author`                                                                                           |
-| 續著、修訂、校訂者（2.8.2.2）         | `contributor`（Contributor）以單一欄位填「姚志明校訂」，輸出「邱聰智（姚志明校訂）」                                                                        |
-| 研討會文章（2.9）                     | 類型 `paper-conference`（Conference Paper）：研討會名稱填 `event-title`（Conference Name），主辦單位填 `publisher`（Publisher），不加「主辦」               |
-| 學位論文（2.10）                      | `publisher`（University）填系所，`genre`（Type）填「碩士論文」或「博士論文」                                                                                |
-| 中文文獻的外文作者（2.11）            | 以單欄模式輸入全名，如「Richard A. Epstein」。分欄輸入時，語言為 `zh` 的文獻在 Zotero 會輸出「Epstein Richard A.」                                          |
-| 報紙（2.12）                          | 有 `URL` 者依網路報紙格式；實體報紙的版次填 `page`（Pages），不加「版」                                                                                     |
-| 公報（2.13）                          | 類型 `document`（Document）：`title` 填公報名稱；Extra 填 `volume: 71` 與 `issue: 101`，僅有號次者只填 `issue: 7065`                                        |
-| 前註加註篇名（2.14）                  | 有短標題時使用 `title-short`（Short Title），否則使用完整標題                                                                                               |
-| 網路文獻存檔網址（2.15.2）            | Extra 填 `archive_location: https://web.archive.org/…`；有此欄時不輸出最後瀏覽日，否則須填 `accessed`（Accessed）                                           |
-| 先期電子出版文章（2.15.3）            | 類型 `article`（Preprint）：期刊名填 Extra `container-title: 期刊名`，另填 `URL`                                                                            |
+| 情形                                  | 輸入方式                                                                                                                                                                                                                  |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 引用頁                                | 純數字會自動加上「頁」；若並非純數字，應把 `頁` 字填入，例如 `頁16（邱聯恭發言）`                                                                                                                                         |
+| 引用段落                              | 引用頁標籤選 paragraph（Paragraph）並填數字，輸出「第24段」（《凡例》未規定）。其他標籤（如章、節）不會自動加上單位，須填完整文字，如 `第3章`                                                                             |
+| 法院裁判、判例、決議（2.3、2.5、2.6） | 類型 `legal_case`（Case）：`authority`（Court）填法院，`number`（Docket Number）填字號，Extra 填 `genre: 民事判決` 等；憲法法庭判決與司法院解釋不填 `genre`                                                               |
+| 行政函釋、不受理決議（2.3、2.4）      | 類型 `legislation`（Statute）：`title`（Name of Act）照錄完整發文字號，如「財政部98/12/11台財稅字第09800554670號令」                                                                                                      |
+| 專書論文（2.7.2）                     | 類型 `chapter`（Book Section）；編者與作者相同時，`editor` 留空                                                                                                                                                           |
+| 有編者而無篇名之書（2.8.2.1）         | 類型 `book`（Book）：編者填 `editor`，所引部分的執筆者填 `author`                                                                                                                                                         |
+| 續著、修訂、校訂者（2.8.2.2）         | `contributor`（Contributor）以單一欄位填「姚志明校訂」，輸出「邱聰智（姚志明校訂）」                                                                                                                                      |
+| 研討會文章（2.9）                     | 類型 `paper-conference`（Conference Paper）：研討會名稱填 `event-title`（Conference Name），主辦單位填 `publisher`（Publisher），不加「主辦」                                                                             |
+| 線上研究報告（2.8、2.15）             | 類型 `report`（Report）：有 `URL` 者預設依網路文獻（2.15）格式；有出版頁者，Extra 填 `medium: print`，改依書籍（2.8）格式，不輸出網址。只要填了 `medium`，不論內容為何都依 2.8，因此網路文獻請留空，勿填 `medium: online` |
+| 學位論文（2.10）                      | `publisher`（University）填系所，`genre`（Type）填「碩士論文」或「博士論文」                                                                                                                                              |
+| 中文文獻的外文作者（2.11）            | 以單欄模式輸入全名，如「Richard A. Epstein」。分欄輸入時，語言為 `zh` 的文獻在 Zotero 會輸出「Epstein Richard A.」                                                                                                        |
+| 報紙（2.12）                          | 有 `URL` 者依網路報紙格式；實體報紙的版次填 `page`（Pages），不加「版」                                                                                                                                                   |
+| 公報（2.13）                          | 類型 `document`（Document）：`title` 填公報名稱；Extra 填 `volume: 71` 與 `issue: 101`，僅有號次者只填 `issue: 7065`                                                                                                      |
+| 前註加註篇名（2.14）                  | 有短標題時使用 `title-short`（Short Title），否則使用完整標題                                                                                                                                                             |
+| 網路文獻存檔網址（2.15.2）            | Extra 填 `archive_location: https://web.archive.org/…`；有此欄時不輸出最後瀏覽日，否則須填 `accessed`（Accessed）                                                                                                         |
+| 先期電子出版文章（2.15.3）            | 類型 `article`（Preprint）：期刊名填 Extra `container-title: 期刊名`，另填 `URL`                                                                                                                                          |
 
 #### 英文文獻
 
