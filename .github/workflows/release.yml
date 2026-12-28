@@ -3,6 +3,8 @@
 # Release 說明取自 CHANGELOG.md 該版本的段落。tag 與 package.json 的版本不符、CHANGELOG 沒有
 # 該版本、測試未通過，或 dist/ 不是最新時，都不會建立。
 #
+# Release 建立後，呼叫 submit.yml 將新版本推送至投稿 zotero-chinese 用的 fork。
+#
 # 也可在 Actions 頁面手動執行，為既有的 tag 建立 Release。
 name: release
 
@@ -84,3 +86,11 @@ jobs:
             src/taiwan-law-journals-citation.csl \
             dist/taiwan-law-journals-citation-with-period.csl \
             --verify-tag --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md"
+
+  submit:
+    needs: release
+    uses: ./.github/workflows/submit.yml
+    with:
+      ref: ${{ inputs.tag || github.ref_name }}
+    secrets:
+      ZOTERO_CHINESE_DEPLOY_KEY: ${{ secrets.ZOTERO_CHINESE_DEPLOY_KEY }}

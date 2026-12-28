@@ -201,6 +201,16 @@ Extra 欄（每行一個 `變數: 值`）。
 2. 推送後等 GitHub Actions 完成，執行 `git pull`，確認 `dist/` 已是最新。
 3. 打上 `vX.Y.Z` 的 tag 並推送。GitHub Actions 會以 `CHANGELOG.md` 該版本的內容建立 GitHub Release，並附上無句號版與有句號版。上方的下載連結依這兩個檔名，請勿改名。
 
+### 投稿 zotero-chinese
+
+發布新版本後，`submit.yml` 會以上游的工具格式化並驗證 `dist/zotero-chinese/`，再推送至 [fork](https://github.com/zhenhuang-tw/zotero-csl-styles-zh) 的 `tulr` 分支。也可在 Actions 頁面手動執行。
+
+- 尚未開 PR：由執行摘要中的連結開啟，補上公告網頁與 PDF 後送出。
+- PR 仍開啟：會自動更新。
+- PR 已合併：請刪除 fork 的 `tulr` 分支，下次才會由最新的上游重新開始。
+
+推送使用 fork 的 deploy key，私鑰存於本 repo 的 secret `ZOTERO_CHINESE_DEPLOY_KEY`；未設定時略過。
+
 ## 授權
 
 | 範圍                                                                          | 授權                                                            |
