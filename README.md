@@ -2,11 +2,15 @@
 
 Unofficial CSL style for the _Law Journals Citation Style Guide_ (non-official translation), jointly developed by the four TSSCI tier 1 law journals in Taiwan.
 
-本專案提供臺灣四本法律學門 TSSCI 一級期刊共同制定的〈國科會人文處法律學門 TSSCI 一級期刊統一格式：法學期刊引註格式凡例（最後修訂時間：2026 年 05 月 18 日）〉（下稱《凡例》）的 CSL 檔，建議搭配 Zotero 作為書目管理工具。本專案預設搭配 Typst 作為寫作排版工具，並使用 [flamegold](https://github.com/zhenhuang-tw/flamegold) 套件；當然，您也可以搭配 Microsoft Word 或 LaTeX 來使用。
+提供臺灣四本法律學門 TSSCI 一級期刊共同制定的〈國科會人文處法律學門 TSSCI 一級期刊統一格式：法學期刊引註格式凡例（最後修訂時間：2026 年 05 月 18 日）〉（下稱《凡例》）的 CSL 檔。
 
-> 本專案不是由國科會法律學門或各期刊編製，也不擔保引註輸出完全正確，請自行核對。如有疑義，請以[官方公告文件](https://drive.google.com/drive/u/0/folders/15uWIodb8D7JFNnkctlm2OcJ4TWUha6dv)為準。
+> 本專案不是由法律學門或各期刊編製，也不擔保引註輸出完全正確，請自行核對。如有疑義，請以[官方公告文件](https://drive.google.com/drive/u/0/folders/15uWIodb8D7JFNnkctlm2OcJ4TWUha6dv)為準。
+
+本 CSL 檔案可以搭配 Zotero 作為書目管理工具，並以 Microsoft Word 寫作、排版（當然也可配合 LaTeX 使用）。若您不熟悉如何使用，推薦參考[臺大參考文獻部落格相關教學](https://tul.blog.ntu.edu.tw/archives/37353)。不過，本專案最初是開發來搭配 Typst 並使用 [flamegold](https://github.com/zhenhuang-tw/flamegold) 套件，人工測試也主要是使用此環境。
 
 ## 安裝
+
+> 以下適合對 GitHub 介面操作有基本了解者。如果您不會使用 GitHub 下載、安裝，可以從 [Zotero 中文社区](https://zotero-chinese.com/styles/臺北大學法學論叢/)操作。
 
 樣式檔有兩種，差別只在註腳引註的結尾是否自帶句號：
 
@@ -69,13 +73,13 @@ flamegold 以內嵌的 [citrus](https://github.com/pku-typst/citeproc-typst) 處
 
 本樣式依文獻語言選擇格式，**每一筆文獻都必須填寫語言代碼**（詳下表）。其中，繁體中文與簡體中文一律填 `zh`；這是因為凡例 2.1.2 要求簡體文獻以原文呈現，且共用同一套引註格式，本樣式也當然不會自動轉換字體。
 
-| 文獻語言 | 代碼 | 說明 |
-| -------- | ---- | ---- |
-| 中文     | `zh` |      |
-| 英文     | `en` |      |
-| 德文     | `de` |      |
-| 日文     | `ja` |      |
-| 法文     | `fr` |      |
+| 文獻語言 | 代碼 |
+| -------- | ---- |
+| 中文     | `zh` |
+| 英文     | `en` |
+| 德文     | `de` |
+| 日文     | `ja` |
+| 法文     | `fr` |
 
 - Zotero：填在 Language 欄。
 - BibLaTeX：填在 `language` 欄，例如 `language = {zh}`。citrus 只讀取
