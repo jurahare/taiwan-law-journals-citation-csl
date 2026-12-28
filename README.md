@@ -10,7 +10,9 @@ Unofficial CSL style for the _Law Journals Citation Style Guide_ (non-official t
 
 ## 安裝
 
+<!-- 待 zotero-chinese 收錄臺北大學法學論叢版後，再恢復下段：
 > 以下適合對 GitHub 介面操作有基本了解者。如果您不會使用 GitHub 下載、安裝，可以從 [Zotero 中文社区](https://zotero-chinese.com/styles/臺北大學法學論叢/)操作。
+-->
 
 樣式檔有兩種，差別只在註腳引註的結尾是否自帶句號：
 
