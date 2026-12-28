@@ -46,10 +46,8 @@
 >
   <info>
     <title>法學期刊引註格式凡例</title>
-	<title-short>法學期刊引註</title-short>
-    <id>
-      https://raw.githubusercontent.com/jurahare/taiwan-law-journals-citation-csl/refs/heads/main/src/taiwan-law-journals-citation.csl
-    </id>
+    <title-short>法學期刊引註</title-short>
+    <id>https://raw.githubusercontent.com/jurahare/taiwan-law-journals-citation-csl/refs/heads/main/src/taiwan-law-journals-citation.csl</id>
     <link
       rel="self"
       href="https://raw.githubusercontent.com/jurahare/taiwan-law-journals-citation-csl/refs/heads/main/src/taiwan-law-journals-citation.csl"
