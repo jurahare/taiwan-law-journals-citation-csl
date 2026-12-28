@@ -89,17 +89,27 @@ export function buildJournal(source) {
   );
   // <id> 與 rel="self"
   replace(WITH_PERIOD_URL, escapeXml(styleUrl), 2, "網址");
+  // zotero-chinese 的網站只顯示第一個 documentation 連結，故將該刊公告的《凡例》列於首位
+  const documentation = (url) =>
+    `    <link\n      rel="documentation"\n      href="${escapeXml(url)}"\n    />\n`;
   replace(
-    `href="${escapeXml(GUIDE_URL)}"`,
-    `href="${escapeXml(sourceURI)}"`,
+    documentation(REPO) + documentation(GUIDE_URL),
+    documentation(sourceURI) + documentation(REPO),
     1,
-    "《凡例》的連結",
+    "documentation 連結",
   );
   replace(
     '    <category field="law" />\n',
     `    <category field="law" />\n    <issn>${escapeXml(issn)}</issn>\n`,
     1,
     "<issn>",
+  );
+  // zotero-chinese 的 schema 只接受 http 的授權網址，且須附說明文字
+  replace(
+    '<rights license="https://creativecommons.org/licenses/by-sa/3.0/" />',
+    '<rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>',
+    1,
+    "<rights>",
   );
   const summary = csl.match(/<summary>[\s\S]*?<\/summary>/)?.[0];
   replace(

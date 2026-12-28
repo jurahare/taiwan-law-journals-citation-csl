@@ -22,7 +22,19 @@ test("刊名、網址、ISSN 取自 journals.json", () => {
   assert.ok(csl.includes(`<title>${journal.name}</title>`));
   assert.ok(csl.includes(`<id>${url}</id>`));
   assert.ok(csl.includes(`<issn>${journal.issn}</issn>`));
-  assert.ok(csl.includes(`href="${journal.sourceURI}"`));
+  // 網站只顯示第一個 documentation 連結
+  assert.equal(
+    csl.match(/rel="documentation"\s+href="([^"]*)"/)[1],
+    journal.sourceURI,
+  );
+});
+
+// zotero-chinese 的 CI 以 CSL-M schema 驗證，只接受這種寫法
+test("<rights> 使用 http 的授權網址並附說明文字", () => {
+  assert.match(
+    csl,
+    /<rights license="http:\/\/creativecommons\.org\/licenses\/by-sa\/3\.0\/">[^<]+<\/rights>/,
+  );
 });
 
 // zotero-chinese 曾將「中央研究院」「國立」改寫，因此投稿的檔案不使用機關全銜
