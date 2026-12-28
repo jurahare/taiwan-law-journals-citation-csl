@@ -67,11 +67,11 @@
     />
     <link
       rel="documentation"
-      href="https://github.com/jurahare/taiwan-law-journals-citation-csl"
+      href="https://www.law.ntpu.edu.tw/admin/storage/media/LqWvS2NjgZvpONTO58LgD5ItePXnrt043l4sPU7N.pdf"
     />
     <link
       rel="documentation"
-      href="https://www.law.ntpu.edu.tw/admin/storage/media/LqWvS2NjgZvpONTO58LgD5ItePXnrt043l4sPU7N.pdf"
+      href="https://github.com/jurahare/taiwan-law-journals-citation-csl"
     />
     <author>
       <name>Zhen Huang</name>
@@ -81,7 +81,7 @@
     <issn>1681-5939</issn>
     <summary>《臺北大學法學論叢》採用的《法學期刊引註格式凡例》（2026 年 5 月 18 日修訂）。本樣式依各刊共同的通用版製作，並非期刊官方所製。德文規則 4.9 的轉引涉及兩筆文獻，無法單以一筆文獻表示。</summary>
     <updated>2026-12-28T15:30:00+08:00</updated>
-    <rights license="https://creativecommons.org/licenses/by-sa/3.0/" />
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
   </info>
   <!-- ═══ 語言別 locale 覆寫（依凡例章次排列）═══ -->
   <locale xml:lang="zh">
