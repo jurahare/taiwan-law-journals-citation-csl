@@ -81,7 +81,7 @@ pnpm test
 
 ### schema 驗證
 
-`test/schema.test.mjs` 以 `test/vendor/schema/csl.rng` 驗證樣式檔與有句號版是否符合 CSL 1.0.2。樣式使用 CSL-M 的多重
+`test/schema.test.mjs` 以 `test/vendor/schema/csl.rng` 驗證樣式檔與 `dist/` 的各版本是否符合 CSL 1.0.2。樣式使用 CSL-M 的多重
 layout，schema 只允許一個，因此測試每次只保留一種語言的 layout，逐一驗證；此外也檢查 `citation` 與 `bibliography`
 的語言是否相同。
 
@@ -105,6 +105,11 @@ layout，schema 只允許一個，因此測試每次只保留一種語言的 lay
 - 所有案例的註腳輸出，都等於主樣式的輸出加上該語言的句號；已以「.」結尾者（如「Id.」「ff.」）不重複。
 - 參考文獻清單與主樣式相同。
 - 同一註腳引用多種語言時，以最後一筆文獻的語言決定句號。
+
+### 期刊版
+
+`test/journal.test.mjs` 檢查 `scripts/build-journal.mjs` 產生的臺北大學法學論叢版：`<info>` 以外的內容須與有句號版完全相同，
+因此不另外比對註腳輸出；刊名、ISSN 與網址須取自資料專案；檔案開頭須有不要手動維護的提醒，且不含機關全銜。
 
 ### todo 的意義
 

@@ -7,6 +7,7 @@ import { spawnSync } from "node:child_process";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { build } from "../scripts/build-with-period.mjs";
+import { buildJournal, journal } from "../scripts/build-journal.mjs";
 import { styleXml } from "./lib/render.mjs";
 
 const SCHEMA = fileURLToPath(
@@ -48,6 +49,7 @@ const localesOf = (xml, element) => {
 for (const [name, xml] of [
   ["無句號版", styleXml],
   ["有句號版", build(styleXml)],
+  [`${journal.name}版`, buildJournal(styleXml)],
 ]) {
   test(`${name} 的 citation 與 bibliography 有相同的語言`, () => {
     assert.deepEqual(

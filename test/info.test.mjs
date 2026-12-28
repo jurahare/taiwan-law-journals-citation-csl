@@ -5,14 +5,16 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { build } from "../scripts/build-with-period.mjs";
+import { buildJournal, journal } from "../scripts/build-journal.mjs";
 import { styleXml } from "./lib/render.mjs";
 
 const textOf = (xml, tag) =>
-  xml.match(new RegExp(`<${tag}\\b[^>]*>([\\s\\S]*?)</${tag}>`))[1];
+  xml.match(new RegExp(`<${tag}\\b[^>]*>([\\s\\S]*?)</${tag}>`))?.[1];
 
 for (const [name, xml] of [
   ["無句號版", styleXml],
   ["有句號版", build(styleXml)],
+  [`${journal.name}版`, buildJournal(styleXml)],
 ]) {
   test(`${name} 的 <id> 與 rel="self" 完全相同`, () => {
     const [, self] = xml.match(/<link\s+rel="self"\s+href="([^"]*)"/);
@@ -20,12 +22,17 @@ for (const [name, xml] of [
   });
 
   for (const tag of ["title", "title-short", "updated"]) {
+    // 期刊版沒有 <title-short>
+    if (textOf(xml, tag) === undefined) continue;
     test(`${name} 的 <${tag}> 前後沒有空白`, () => {
       assert.equal(textOf(xml, tag), textOf(xml, tag).trim());
     });
   }
 }
 
-test("兩個版本的 <id> 不同", () => {
-  assert.notEqual(textOf(styleXml, "id"), textOf(build(styleXml), "id"));
+test("各版本的 <id> 不同", () => {
+  const ids = [styleXml, build(styleXml), buildJournal(styleXml)].map((xml) =>
+    textOf(xml, "id"),
+  );
+  assert.equal(new Set(ids).size, ids.length);
 });

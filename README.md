@@ -20,6 +20,8 @@ Unofficial CSL style for the _Law Journals Citation Style Guide_ (non-official t
 
 有句號版的句號，中、日文文獻用「。」，英、德、法文文獻用「.」；同一註腳引用多種語言時，以最後一筆為準。請勿在 Suffix 欄的結尾自行加上「。」，否則會重複。
 
+`dist/` 另有[臺北大學法學論叢版](dist/臺北大學法學論叢.csl)，供投稿 [zotero-chinese/styles](https://github.com/zotero-chinese/styles) 之用。引註格式與有句號版完全相同，只有名稱、網址等資訊不同，一般使用者安裝有句號版即可。
+
 ### 從舊樣式升級
 
 [taiwan-law-journals-csl](https://github.com/jurahare/taiwan-law-journals-csl) 是依《凡例》2025 年第 1 版製作的舊樣式。本樣式的 `id` 與它不同，Zotero 會視為另一個樣式，舊樣式不會自動更新成本樣式。請安裝本樣式，在既有文件的「文件偏好設定」改選，再移除舊樣式。兩者依據的《凡例》版本不同，改選後請重新檢查引註。
@@ -169,7 +171,9 @@ Extra 欄（每行一個 `變數: 值`）。
 
 ## 開發
 
-請只修改 `src/` 的樣式檔。`dist/` 的有句號版由 GitHub Actions 在樣式檔推送至 `main` 後自動產生並提交，因此推送後請先 `git pull` 再繼續修改。
+請只修改 `src/` 的樣式檔。`dist/` 的有句號版與臺北大學法學論叢版，由 GitHub Actions 在推送至 `main` 後自動產生並提交，請勿手動維護；推送後請先 `git pull` 再繼續修改。
+
+臺北大學法學論叢版的刊名、ISSN 與網址，取自[資料專案](https://github.com/jurahare/taiwan-law-journals-citation-data)的 `data/journals.json`；其餘資訊寫在 `scripts/build-journal.mjs`。
 
 提交前請執行 `pnpm format` 統一格式。樣式檔以 [@prettier/plugin-xml](https://github.com/prettier/plugin-xml) 格式化，設定見 `.prettierrc.json`；請勿將 `xmlWhitespaceSensitivity` 改為 `ignore`，否則 `<title>` 等欄位可能被拆成多行，混入空白。
 

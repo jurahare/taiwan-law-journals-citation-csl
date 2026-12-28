@@ -1,4 +1,4 @@
-# 樣式檔變更後，自動產生「有句號」版（dist/）並提交至同一分支。
+# 樣式檔、產生程式或期刊資料的版本變更後，自動產生 dist/ 的「有句號」版與期刊版並提交至同一分支。
 #
 # 以 GITHUB_TOKEN 推送的提交不會再觸發 workflow，因此不會重複執行；也因此，測試須在
 # 提交前於此處執行。
@@ -9,7 +9,8 @@ on:
     branches: [main]
     paths:
       - "src/**.csl"
-      - "scripts/build-with-period.mjs"
+      - "scripts/**.mjs"
+      - "pnpm-lock.yaml" # 期刊資料來自依賴
       - ".github/workflows/build.yml"
   workflow_dispatch:
 
@@ -47,14 +48,14 @@ jobs:
 
       - run: pnpm build
 
-      - name: 提交有句號版
+      - name: 提交產生的樣式檔
         run: |
           git add dist
           if git diff --cached --quiet; then
-            echo "有句號版沒有變更。"
+            echo "產生的樣式檔沒有變更。"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore(csl): regenerate the with-period style"
+          git commit -m "chore(csl): regenerate the styles in dist"
           git push
