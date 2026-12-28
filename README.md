@@ -21,12 +21,22 @@ Unofficial CSL style for the _Law Journals Citation Style Guide_ (non-official t
 | [有句號版](dist/taiwan-law-journals-citation-with-period.csl) | 自帶句號                              | Zotero、Microsoft Word |
 | [無句號版](src/taiwan-law-journals-citation.csl)              | 不輸出句號，由使用者或 flamegold 補上 | Typst（flamegold）     |
 
-- **Zotero**：下載[有句號版](https://raw.githubusercontent.com/jurahare/taiwan-law-journals-citation-csl/refs/heads/main/dist/taiwan-law-journals-citation-with-period.csl)，在 Zotero 設定的「引用」頁面加入。
-- **Typst**：將無句號版放入您的專案，再以 flamegold 的 `csl` 參數傳入，例如 `csl: read("taiwan-law-journals-citation.csl")`。本樣式使用 CSL-M 擴充，Typst 內建的 `bibliography` 無法讀取。
+- **Zotero**：下載[最新正式版的有句號版](https://github.com/jurahare/taiwan-law-journals-citation-csl/releases/latest/download/taiwan-law-journals-citation-with-period.csl)，在 Zotero 設定的「引用」頁面加入。
+- **Typst**：將[最新正式版的無句號版](https://github.com/jurahare/taiwan-law-journals-citation-csl/releases/latest/download/taiwan-law-journals-citation.csl)放入您的專案，再以 flamegold 的 `csl` 參數傳入，例如 `csl: read("taiwan-law-journals-citation.csl")`。本樣式使用 CSL-M 擴充，Typst 內建的 `bibliography` 無法讀取。
 
 有句號版的句號，中、日文文獻用「。」，英、德、法文文獻用「.」；同一註腳引用多種語言時，以最後一筆為準。請勿在 Suffix 欄的結尾自行加上「。」，否則會重複。
 
 `dist/` 另有[臺北大學法學論叢版](dist/臺北大學法學論叢.csl)，供投稿 [zotero-chinese/styles](https://github.com/zotero-chinese/styles) 之用。引註格式與有句號版完全相同，只有名稱、網址等資訊不同，一般使用者安裝有句號版即可。
+
+### 版本
+
+各版本的變更見 [CHANGELOG.md](CHANGELOG.md)，舊版可在 [Releases](https://github.com/jurahare/taiwan-law-journals-citation-csl/releases) 下載；`main` 分支可能含有尚未發布的變更。Zotero 不會自動更新本樣式，請自行下載新版安裝。論文定稿前更新樣式，請重新檢查引註。
+
+版本號採語意化版本：
+
+- **major**：需要使用者調整，例如變更樣式的 `id`，或資料輸入方式不再相容。
+- **minor**：新增文獻類型、語言或輸入方式。
+- **patch**：更正引註輸出。即使只是 patch，既有引註的輸出仍可能改變。
 
 ### 從舊樣式升級
 
@@ -184,6 +194,12 @@ Extra 欄（每行一個 `變數: 值`）。
 提交前請執行 `pnpm format` 統一格式。樣式檔以 [@prettier/plugin-xml](https://github.com/prettier/plugin-xml) 格式化，設定見 `.prettierrc.json`；請勿將 `xmlWhitespaceSensitivity` 改為 `ignore`，否則 `<title>` 等欄位可能被拆成多行，混入空白。
 
 測試以《凡例》的範例比對註腳輸出，執行方式見 [test/README.md](test/README.md)。《凡例》未規定的英文引註依 _The Bluebook_ 撰寫，但尚未核對原書（參見「已知限制」段落）。
+
+### 發布新版本
+
+1. 將 `CHANGELOG.md` 的 `Unreleased` 改為新版本與日期，並更新 `package.json` 的 `version`。
+2. 推送後等 GitHub Actions 完成，執行 `git pull`，確認 `dist/` 已是最新。
+3. 打上 `vX.Y.Z` 的 tag 並推送，再建立 GitHub Release，附上 `src/` 的無句號版與 `dist/` 的有句號版。README 的下載連結依這兩個檔名，請勿改名。
 
 ## 授權
 
