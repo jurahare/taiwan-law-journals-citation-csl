@@ -75,7 +75,7 @@ pnpm test                        # 執行全部測試
 更新資料版本時，修改 tag 後執行測試，再依失敗訊息更正案例：
 
 ```powershell
-pnpm add -D "github:jurahare/taiwan-law-journals-citation-data#v1.1.1"
+pnpm add -D "github:jurahare/taiwan-law-journals-citation-data#vX.Y.Z"
 pnpm test
 ```
 
